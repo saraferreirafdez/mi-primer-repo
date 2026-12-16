@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+datos/*.db
+datos/clasificadas.csv
+informes/*.pdf
+informes/capturas/
+.env
+datos/redactados/
+datos/*.csv
+datos/placsp/
+
+# La lista de candidatos no va en este repositorio, que es publico.
+# Vive en sorasystems-web (privado), en .claude/datos/
+captacion/*.csv

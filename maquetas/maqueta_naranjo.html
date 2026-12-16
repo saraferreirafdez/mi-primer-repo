@@ -1,0 +1,217 @@
+<title>Naranjo Asesores · propuesta de Sora Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+/* Identidad de Sora Systems. Los valores salen de sorasystems.es. */
+:root{
+  --fondo:#07090f; --turquesa:#2dd4bf; --violeta:#8b5cf6; --violeta-claro:#cbb9ff;
+  --texto:#eef1ff; --texto-2:#cdd3f0; --texto-3:#9aa3c7;
+  --linea:rgba(255,255,255,.12); --tarjeta:rgba(255,255,255,.04);
+  --borde-acento:rgba(45,212,191,.28);
+  --titular:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cuerpo:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--cuerpo);color:var(--texto);background:var(--fondo);
+     line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* Los dos halos: turquesa arriba a la izquierda, violeta arriba a la derecha.
+   Es lo que hace que el fondo no parezca un negro plano. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(680px circle at 15% 0%,rgba(45,212,191,.12),transparent 55%),
+  radial-gradient(760px circle at 90% 12%,rgba(139,92,246,.16),transparent 55%),
+  var(--fondo)}
+a{color:inherit}
+.wrap{width:100%;max-width:980px;margin:0 auto;
+      padding-left:max(22px,env(safe-area-inset-left,0px));
+      padding-right:max(22px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--titular);letter-spacing:-.02em;text-wrap:balance}
+
+/* ---- Barra de Sora. Va arriba del todo: nadie confunde esto con su web ---- */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+        background:rgba(7,9,15,.78);border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;
+              min-height:62px;padding-block:11px}
+.marca{display:flex;align-items:center;gap:10px;font-family:var(--titular);
+       font-weight:700;font-size:1.05rem;color:#fff;white-space:nowrap}
+.punto{width:14px;height:14px;border-radius:50%;flex:0 0 auto;
+       background:linear-gradient(135deg,var(--turquesa),var(--violeta));
+       box-shadow:0 0 14px rgba(45,212,191,.6)}
+.aviso{font-size:.88rem;color:var(--texto-3);min-width:0}
+
+/* ---- Portada ---- */
+header.hero{padding:clamp(44px,8vh,86px) 0 10px}
+.hero .rejilla-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+.eyebrow{font-family:var(--titular);font-size:.8rem;font-weight:600;letter-spacing:.12em;
+         text-transform:uppercase;color:var(--turquesa);margin-bottom:16px}
+h1{font-family:var(--titular);font-weight:800;font-size:clamp(1.9rem,5.6vw,3.1rem);
+   line-height:1.12;margin-bottom:20px;
+   background:linear-gradient(100deg,#fff 20%,var(--violeta-claro));
+   -webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{font-size:clamp(1.02rem,2.4vw,1.18rem);color:var(--texto-2);max-width:46ch}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;
+     font-size:1rem;text-decoration:none;font-family:var(--titular)}
+.btn-1{background:var(--turquesa);color:#06211d;box-shadow:0 0 26px rgba(45,212,191,.28)}
+.btn-2{border:1px solid var(--linea);color:var(--texto-2)}
+/* La columna derecha de la portada. Antes era un recuadro vacio que ponia
+   "aqui iria una foto": lo primero que veia el dueño, a la altura del boton,
+   y parecia a medio hacer (lo cazo CoWork mirandolo en un navegador de
+   verdad). Ahora es una web en miniatura dibujada con CSS. Sin imagenes: no
+   hay foto que no sea nuestra, pesa cero y se entiende de un vistazo lo que
+   vendemos. La nota de la foto se queda debajo, pequeña y honesta. */
+.hueco{aspect-ratio:4/5;border-radius:20px;border:1px solid var(--borde-acento);
+   background:linear-gradient(170deg,rgba(45,212,191,.10),rgba(139,92,246,.12));
+   display:flex;flex-direction:column;justify-content:center;gap:14px;
+   padding:22px;text-align:center}
+.mini{background:rgba(7,9,15,.55);border:1px solid rgba(255,255,255,.10);
+   border-radius:12px;overflow:hidden;text-align:left}
+.mini-barra{display:flex;gap:6px;padding:10px 12px;
+   border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.mini-barra i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
+.mini-barra i:first-child{background:var(--turquesa);opacity:.75}
+.mini-cuerpo{padding:16px 14px 18px;display:flex;flex-direction:column;gap:9px}
+.l{height:9px;border-radius:5px;background:rgba(255,255,255,.14)}
+.l.ancha{width:82%;height:13px;
+   background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(203,185,255,.26))}
+.l.media{width:64%}
+.l.corta{width:45%}
+.mini-btn{margin-top:4px;width:52%;height:22px;border-radius:999px;
+   background:var(--turquesa);opacity:.9}
+.mini-fila{display:flex;gap:8px;margin-top:10px}
+.mini-fila b{flex:1;height:34px;border-radius:8px;
+   background:rgba(255,255,255,.07);border:1px solid rgba(45,212,191,.22)}
+.hueco small{color:var(--texto-3);font-size:.82rem;line-height:1.55}
+
+/* ---- Servicios ---- */
+h2.sec{font-family:var(--titular);font-weight:700;font-size:clamp(1.3rem,3.4vw,1.75rem);
+       margin:56px 0 10px;line-height:1.25}
+.sec-sub{color:var(--texto-3);margin-bottom:26px;max-width:56ch}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:16px}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--borde-acento);border-radius:18px;
+         padding:24px 22px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.tarjeta .num{font-family:var(--titular);font-size:.78rem;font-weight:700;
+              letter-spacing:.12em;color:var(--turquesa)}
+.tarjeta h3{font-family:var(--titular);font-size:1.06rem;font-weight:600;line-height:1.35}
+.tarjeta p{color:var(--texto-3);font-size:.96rem;line-height:1.6}
+
+/* ---- De un vistazo ---- */
+.vistazo{margin:40px 0 0;border-radius:18px;padding:22px 24px;
+         background:var(--tarjeta);border:1px solid var(--borde-acento)}
+.vistazo .tit{font-family:var(--titular);font-size:.78rem;font-weight:700;letter-spacing:.12em;
+              text-transform:uppercase;color:var(--turquesa);margin-bottom:14px}
+.vistazo dl{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:11px 20px;margin:0}
+.vistazo dt{font-family:var(--titular);font-weight:600;color:var(--texto-3);font-size:.92rem}
+.vistazo dd{margin:0;color:var(--texto);font-size:.98rem}
+.vistazo dd b{color:var(--turquesa);font-weight:600}
+
+/* ---- Cierre comercial de Sora ---- */
+.cierre{margin:56px 0 0;border-radius:22px;padding:34px 30px;
+        background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(45,212,191,.08));
+        border:1px solid rgba(139,92,246,.35);
+        display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}
+.cierre h2{font-family:var(--titular);font-weight:700;font-size:clamp(1.3rem,3.4vw,1.7rem);
+           margin-bottom:12px}
+.cierre p{color:var(--texto-2);font-size:1rem}
+.precio{text-align:center;background:rgba(7,9,15,.5);border:1px solid var(--borde-acento);
+        border-radius:18px;padding:24px 20px}
+.precio .n{font-family:var(--titular);font-weight:800;font-size:3rem;line-height:1;
+           color:var(--turquesa)}
+.precio .t{color:var(--texto-2);font-size:.95rem;margin-top:8px}
+.precio .f{color:var(--texto-3);font-size:.82rem;margin-top:14px;
+           border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+
+/* ---- Pie ---- */
+.pie{margin-top:52px;border-top:1px solid rgba(255,255,255,.06)}
+.pie .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:6px 20px;
+           font-size:.85rem;color:var(--texto-3)}
+.pie b{color:var(--texto-2);font-weight:600}
+
+@media (max-width:760px){
+  .hero .rejilla-hero,.cierre{grid-template-columns:1fr;gap:28px}
+  .hueco{max-width:290px;margin-inline:auto}
+  .vistazo dl{grid-template-columns:1fr;gap:3px}
+  .vistazo dt{margin-top:10px}
+  .vistazo dt:first-child{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="marca"><span class="punto"></span>Sora Systems</span>
+    <span class="aviso">Propuesta para Naranjo Asesores. Esta página no es su web: es una idea de cómo podría quedar.</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap rejilla-hero">
+    <div>
+      <div class="eyebrow">Benidorm · Costa Blanca</div>
+      <h1>Asesoría para quien tiene el negocio aquí y la vida en otro idioma</h1>
+      <p class="intro">Contable, fiscal, laboral, jurídico y extranjería. Todo lo que necesita una empresa de Benidorm, con quien entiende cómo se trabaja aquí.</p>
+      <div class="botones">
+        <a class="btn btn-1" href="#">Pedir cita</a>
+        <a class="btn btn-2" href="#">Escribir por WhatsApp</a>
+      </div>
+    </div>
+    <div class="hueco">
+      <div class="mini" aria-hidden="true">
+        <div class="mini-barra"><i></i><i></i><i></i></div>
+        <div class="mini-cuerpo">
+          <div class="l ancha"></div>
+          <div class="l media"></div>
+          <div class="l corta"></div>
+          <div class="mini-btn"></div>
+          <div class="mini-fila"><b></b><b></b><b></b></div>
+        </div>
+      </div>
+      <small>Aquí iría una foto<br>de la oficina o del equipo</small>
+    </div>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2 class="sec">Lo que hacemos</h2>
+  <p class="sec-sub">Los cinco servicios que ya ofrecéis en vuestra web.</p>
+  <div class="tarjetas">
+    <article class="tarjeta"><div class="num">01</div><h3>Contable</h3><p>Libros, balances y cuentas anuales al día.</p></article>
+    <article class="tarjeta"><div class="num">02</div><h3>Fiscal</h3><p>Impuestos y modelos, presentados en plazo.</p></article>
+    <article class="tarjeta"><div class="num">03</div><h3>Laboral</h3><p>Nóminas, contratos y altas sin que tengas que pensarlo.</p></article>
+    <article class="tarjeta"><div class="num">04</div><h3>Jurídico</h3><p>Asesoramiento legal para el día a día de la empresa.</p></article>
+    <article class="tarjeta"><div class="num">05</div><h3>Extranjería</h3><p>Residencias, NIE y permisos, con los plazos controlados.</p></article></div>
+
+  <div class="vistazo">
+    <div class="tit">De un vistazo</div>
+    <dl>
+      <dt>Dónde</dt><dd><b>Benidorm</b> · Y toda la Marina Baixa</dd>
+      <dt>Idiomas</dt><dd><b>Te atendemos</b> · Sea cual sea el tuyo</dd>
+      <dt>Cita</dt><dd><b>Por WhatsApp</b> · O por teléfono, como prefieras</dd></dl>
+  </div>
+
+  <div class="cierre">
+    <div>
+      <h2>¿Os gusta cómo queda?</h2>
+      <p>Está hecha con vuestro nombre y vuestros servicios, no es una plantilla.
+         Si os convence, la dejamos funcionando tal cual, con vuestras fotos y
+         vuestros textos definitivos.</p>
+      <p style="margin-top:12px">Respondéis al correo y lo hablamos. Si no es el
+         momento, decídmelo y no os vuelvo a escribir.</p>
+    </div>
+    <div class="precio">
+      <div class="n">200&nbsp;€</div>
+      <div class="t">Pago único. Sin cuotas.</div>
+      <div class="f">Oferta de octubre. Termina el 31.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="wrap">
+    <span><b>Sora Systems</b> · sorasystems.es</span>
+    <span>Propuesta de diseño para Naranjo Asesores · octubre de 2026</span>
+  </div>
+</footer>
