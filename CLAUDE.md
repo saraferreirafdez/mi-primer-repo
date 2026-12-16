@@ -71,9 +71,13 @@ estrategia comercial. Eso va al repositorio privado `sorasystems-web`.
 - Un escenario recién creado nace **inactivo**: edítalo antes de activarlo.
 - El horario de `restrict` va en **hora de Madrid**, no en UTC.
 - Dentro de una ventana, el intervalo dispara **varias** tandas.
-- `data-store-records_list` devuelve 10 por defecto, 100 como máximo y **no
-  tiene paginación**. Los almacenes de más de 100 solo se leen enteros desde
-  los volcados nocturnos en Drive.
+- Leer un almacén entero depende de la herramienta que tengas delante. La
+  antigua (`data-store-records_list`) daba 10 por defecto, 100 como máximo y
+  **sin paginación**. La actual (`data_store_record_list`) da 50 por llamada y
+  **sí acepta `offset`**: se pide una vez para leer `total` y luego se pagina.
+  Comprobado el 16-dic-2026 en un almacén de 350 registros. Antes de dar por
+  bueno un recuento, mira cuál de las dos tienes: con la antigua, un almacén
+  grande solo se lee entero desde los volcados nocturnos en Drive.
 - `scenarios_list` revienta el límite de tokens: usa `scenarios_get` con un id.
 - `executions_list` no es de fiar aquí; `executions_get` con un id sí.
 - La descripción de un escenario admite 240 caracteres como mucho.
